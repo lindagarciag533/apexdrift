@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Drift — night racing under the floodlights</title>
+<meta name="description" content="Apex Drift is a top-down night racing game for iPhone. Manage tyre wear, nail your pit stop, ride the slipstream and pressure seven AI rivals with real personalities across an 8-round championship. Offline, no ads.">
+<link rel="canonical" href="https://lindagarciag533.github.io/apexdrift/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apex Drift">
+<meta property="og:title" content="Apex Drift — night racing under the floodlights">
+<meta property="og:description" content="Top-down night sim racing for iPhone. Tyres, pit stops, slipstream and seven rivals who crack under pressure. Offline, no ads, no in-app purchases.">
+<meta property="og:url" content="https://lindagarciag533.github.io/apexdrift/">
+<meta property="og:image" content="https://lindagarciag533.github.io/apexdrift/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B1530">
+<link rel="icon" href="assets/icon-512.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --asphalt: #12141C;
+    --navy: #0B1530;
+    --panel: #161a26;
+    --white: #F4F6FA;
+    --muted: #b9c0cf;
+    --faint: #8a93a6;
+    --lime: #C8FF2E;
+    --red: #E8323C;
+    --purple: #A45CFF;
+    --amber: #FFB020;
+    --line: rgba(244, 246, 250, .10);
+    --max: 1160px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -200px, #1b2a55 0%, var(--navy) 45%, var(--asphalt) 100%) fixed;
+    color: var(--white);
+    font: 400 17px/1.6 Barlow, system-ui, sans-serif;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--lime); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+  .hero-grid > *, .grid-3 > *, .grid-2 > *, .grid-4 > *, .gallery > *, .rivals > * { min-width: 0; }
+
+  h1, h2, h3, .btn, nav a, .chip-name {
+    font-family: "Barlow Condensed", "Avenir Next Condensed", Impact, sans-serif;
+    font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .01em;
+  }
+  h1 { font-size: clamp(44px, 7.2vw, 84px); line-height: .92; }
+  h1 em { color: var(--lime); font-style: italic; }
+  h2 { font-size: clamp(34px, 4.8vw, 54px); line-height: 1; }
+  h2 .hl { color: var(--lime); }
+  h3 { font-size: 25px; line-height: 1.05; }
+  .mono, .eyebrow, .soon, .tag, .facts, .tower, .platforms span, .updated, .num, .email, .copy {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+  }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--amber); font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 12px; }
+  .eyebrow::before { content: ""; width: 26px; height: 3px; background: var(--amber); transform: skewX(-25deg); }
+  .lead { color: var(--muted); font-size: 19px; max-width: 64ch; margin-top: 12px; }
+
+  /* Carbon-fibre panel: the game's tiled carbon texture under a dark overlay */
+  .carbon {
+    background: linear-gradient(160deg, rgba(22, 26, 38, .90), rgba(11, 14, 22, .94)), url(assets/art/bg_carbon.png) repeat;
+    background-size: auto, 180px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .05);
+    padding: 24px;
+    position: relative;
+  }
+  .carbon.lime-edge { border-top: 3px solid var(--lime); }
+  .carbon.purple-edge { border-top: 3px solid var(--purple); }
+  .carbon.red-edge { border-top: 3px solid var(--red); }
+  .carbon.amber-edge { border-top: 3px solid var(--amber); }
+
+  /* Start lights row */
+  .lights { display: flex; gap: 10px; }
+  .lights i { width: 22px; height: 22px; border-radius: 50%; background: #2a0d10; box-shadow: inset 0 0 0 2px #3a1418; }
+  .lights i.on { background: radial-gradient(circle at 40% 35%, #ff8a8f, var(--red) 55%, #8d141b); box-shadow: 0 0 14px rgba(232, 50, 60, .8); }
+  .lights.go i { background: radial-gradient(circle at 40% 35%, #f2ffc2, var(--lime) 55%, #6a8a0a); box-shadow: 0 0 14px rgba(200, 255, 46, .7); }
+  .lightbar { display: inline-flex; padding: 10px 14px; background: #07090f; border-radius: 10px; border: 1px solid var(--line); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lights.anim i { animation: lamp 5s infinite; }
+    .lights.anim i:nth-child(2) { animation-delay: .5s; }
+    .lights.anim i:nth-child(3) { animation-delay: 1s; }
+    .lights.anim i:nth-child(4) { animation-delay: 1.5s; }
+    .lights.anim i:nth-child(5) { animation-delay: 2s; }
+  }
+  @keyframes lamp {
+    0%, 8% { background: #2a0d10; box-shadow: inset 0 0 0 2px #3a1418; }
+    10%, 58% { background: radial-gradient(circle at 40% 35%, #ff8a8f, #E8323C 55%, #8d141b); box-shadow: 0 0 14px rgba(232, 50, 60, .8); }
+    60%, 100% { background: #2a0d10; box-shadow: inset 0 0 0 2px #3a1418; }
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px;
+    font-size: 21px; text-decoration: none; color: #0e1400; background: var(--lime);
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    transition: transform .15s, filter .15s;
+  }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .btn.ghost { background: #232a3c; color: var(--white); }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(11, 14, 22, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: repeating-linear-gradient(90deg, var(--red) 0 22px, var(--white) 22px 44px); opacity: .85; }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .bar img { height: 38px; width: auto; }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 19px; }
+  nav a:hover { color: var(--lime); }
+  @media (max-width: 900px) { nav { display: none; } }
+
+  section { padding: 88px 0; position: relative; }
+
+  /* Hero */
+  .hero { padding: 60px 0 90px; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(11, 21, 48, .55) 0%, rgba(11, 21, 48, .88) 55%, var(--asphalt) 100%), url(assets/art/scene_harbour.png) center top / cover;
+  }
+  .hero { isolation: isolate; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
+  .hero .logo { width: min(460px, 100%); margin-bottom: 18px; filter: drop-shadow(0 6px 24px rgba(0, 0, 0, .6)); }
+  .hero-copy { background: rgba(11, 14, 22, .72); border: 1px solid var(--line); border-radius: 16px; padding: 28px; backdrop-filter: blur(4px); }
+  .hero .lead { margin-bottom: 24px; color: #cfd5e2; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .soon { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); border: 1px solid rgba(255, 176, 32, .5); background: rgba(255, 176, 32, .08); padding: 10px 14px; border-radius: 6px; }
+  .soon::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; color: var(--muted); font-size: 13px; font-weight: 500; }
+  .facts span::before { content: "▸ "; color: var(--lime); }
+  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .phone { width: min(310px, 80vw); padding: 10px; border-radius: 46px; background: #07090f; box-shadow: 0 0 0 2px #2b3246, 0 30px 80px rgba(0, 0, 0, .7), 0 0 90px rgba(200, 255, 46, .16); }
+  .phone img { border-radius: 36px; width: 100%; }
+  @media (max-width: 880px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 980px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid-3, .grid-2, .grid-4 { grid-template-columns: minmax(0, 1fr); } .hero-copy { padding: 20px; } }
+
+  .about .carbon { display: flex; flex-direction: column; gap: 12px; }
+  .about .ico { height: 72px; display: flex; align-items: center; }
+  .about .ico img { max-height: 72px; width: auto; }
+  .carbon p { color: var(--muted); font-size: 16px; }
+
+  /* Steps */
+  .steps .num { font-size: 15px; font-weight: 700; color: var(--lime); letter-spacing: .14em; margin-bottom: 10px; }
+  .steps h3 { margin-bottom: 8px; }
+  .steps .lightbar { margin-top: 16px; }
+  .steps .lights i { width: 16px; height: 16px; }
+
+  /* Mechanics */
+  .mech .carbon { padding: 14px 14px 20px; }
+  .mech .plate { border-radius: 10px; overflow: hidden; aspect-ratio: 3 / 2; margin-bottom: 16px; border: 1px solid var(--line); }
+  .mech .plate img { width: 100%; height: 100%; object-fit: cover; }
+  .mech h3, .mech p, .mech .tag { padding: 0 6px; }
+  .mech h3 { margin: 8px 0 8px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
+  .mech .purple-edge .tag { color: #c49bff; }
+  .mech .red-edge .tag { color: #ff7a81; }
+  .mech .amber-edge .tag { color: var(--amber); }
+  .compounds { display: flex; gap: 10px; margin-top: 12px; padding: 0 6px; }
+  .compounds img { width: 36px; }
+  .extra { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 22px; }
+  .extra .carbon { display: flex; gap: 18px; align-items: center; padding: 16px; }
+  .extra .carbon > img { width: 150px; border-radius: 8px; flex: none; }
+  .extra h3 { font-size: 22px; margin-bottom: 4px; }
+  @media (max-width: 700px) { .extra { grid-template-columns: minmax(0, 1fr); } .extra .carbon { flex-direction: column; align-items: flex-start; } .extra .carbon > img { width: 100%; } }
+
+  /* Rivals + timing tower */
+  .rivals-layout { display: grid; grid-template-columns: 1fr 360px; gap: 28px; margin-top: 30px; align-items: start; }
+  @media (max-width: 980px) { .rivals-layout { grid-template-columns: minmax(0, 1fr); } }
+  .rivals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .rivals { grid-template-columns: repeat(2, 1fr); } }
+  .rival { text-align: center; padding: 16px 12px 18px; }
+  .rival img { width: 120px; margin: 0 auto 10px; border-radius: 50%; }
+  .chip-name { font-size: 21px; line-height: 1.05; display: block; }
+  .chip { display: inline-block; margin-top: 8px; font: 700 11px/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border-radius: 4px; color: #0d0f14; }
+  .chip.agg { background: var(--red); color: #fff; }
+  .chip.met { background: #8fb8ff; }
+  .chip.gam { background: var(--purple); color: #fff; }
+  .chip.roo { background: var(--lime); }
+  .chip.def { background: var(--amber); }
+  .chip.tyr { background: #5fe0c0; }
+  .rival p { font-size: 14px; margin-top: 8px; }
+  .rival.you { border: 1px dashed rgba(200, 255, 46, .45); }
+
+  .tower { background: #07090f; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
+  .tower .th { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #10131c; border-bottom: 2px solid var(--lime); }
+  .tower .th b { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800; font-size: 20px; text-transform: uppercase; }
+  .tower .th span { color: var(--amber); font-size: 12px; }
+  .tower ol { list-style: none; }
+  .tower li { display: grid; grid-template-columns: 30px 6px 1fr auto; gap: 10px; align-items: center; padding: 8px 14px; border-bottom: 1px solid rgba(255, 255, 255, .05); }
+  .tower li:nth-child(odd) { background: rgba(255, 255, 255, .02); }
+  .tower .p { color: var(--faint); font-weight: 700; text-align: right; }
+  .tower .bar-c { height: 18px; border-radius: 2px; }
+  .tower .n { font-weight: 700; letter-spacing: .04em; }
+  .tower .g { color: var(--muted); }
+  .tower .g.purple { color: #c49bff; }
+  .tower li.me { background: rgba(200, 255, 46, .1); }
+  .tower li.me .n { color: var(--lime); }
+  .tower .foot-note { padding: 10px 14px; color: var(--faint); font-size: 12px; }
+
+  /* Circuits */
+  .circuit { padding: 0; overflow: hidden; }
+  .circuit .scene { aspect-ratio: 16 / 9; }
+  .circuit .scene img { width: 100%; height: 100%; object-fit: cover; }
+  .circuit .info { padding: 16px 18px 20px; border-top: 3px solid var(--lime); }
+  .circuit .info .mono { font-size: 12px; color: var(--amber); letter-spacing: .12em; text-transform: uppercase; }
+  .circuit h3 { margin: 4px 0 6px; }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 30px; }
+  .gallery figure { text-align: center; }
+  .gallery img { border-radius: 22px; box-shadow: 0 0 0 2px #2b3246, 0 18px 40px rgba(0, 0, 0, .6); width: 100%; }
+  .gallery figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; font-weight: 600; }
+  .gallery figcaption b { display: block; font: 700 11px/1.4 "JetBrains Mono", monospace; color: var(--lime); letter-spacing: .14em; text-transform: uppercase; }
+  @media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Platforms */
+  .platforms { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .platforms span { font-size: 14px; font-weight: 700; padding: 11px 16px; background: #10131c; border: 1px solid var(--line); border-left: 3px solid var(--lime); border-radius: 6px; }
+  .platforms span.no { border-left-color: var(--red); }
+
+  /* Support */
+  .faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .faq details:last-child { border-bottom: 0; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+  .faq summary::marker { color: var(--lime); }
+  .faq p { margin-top: 8px; }
+  .email { font-size: clamp(17px, 2.4vw, 22px); font-weight: 700; text-decoration: none; word-break: break-all; }
+  .flag-row { display: flex; gap: 16px; margin-top: 26px; align-items: center; }
+  .flag-row img { width: 64px; }
+
+  /* Legal */
+  .legal .carbon { padding: 30px; }
+  .legal h3 { font-size: 22px; margin-top: 24px; color: var(--lime); }
+  .legal p, .legal li { color: var(--muted); margin-top: 6px; max-width: 82ch; }
+  .legal ul { padding-left: 20px; }
+  .updated { color: var(--amber); font-size: 13px; font-weight: 700; margin-top: 8px; }
+
+  footer { padding: 46px 0 50px; border-top: 1px solid var(--line); color: var(--faint); background: #090b11; }
+  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px; }
+  .foot h4 { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+  .foot ul { list-style: none; }
+  .foot li { margin-bottom: 4px; }
+  .foot a { color: var(--muted); text-decoration: none; }
+  .foot a:hover { color: var(--lime); }
+  .foot img.wm { width: 200px; }
+  .copy { margin-top: 30px; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .copy img { height: 22px; width: auto; }
+  @media (max-width: 700px) { .foot { grid-template-columns: 1fr 1fr; } }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+  .reveal.in { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#top" aria-label="Apex Drift home"><img src="assets/art/logo_wordmark.png" alt="Apex Drift"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#mechanics">Mechanics</a></li>
+        <li><a href="#rivals">Rivals</a></li>
+        <li><a href="#circuits">Circuits</a></li>
+        <li><a href="#screens">Screenshots</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <img class="logo" src="assets/art/logo_wordmark.png" alt="Apex Drift">
+        <h1>Hit the apex.<br><em>Own the night.</em></h1>
+        <p class="lead">Top-down sim racing under the floodlights. Manage your tyres, call the perfect pit stop, ride a rival's slipstream and pressure seven AI drivers until they crack, across an eight-round championship on four night circuits.</p>
+        <div class="cta">
+          <a class="btn" href="#mechanics">How you win</a>
+          <a class="btn ghost" href="#screens">Screenshots</a>
+          <span class="soon">Coming soon on the App Store</span>
+        </div>
+        <div class="facts"><span>iPhone</span><span>iOS 15+</span><span>Plays offline</span><span>No ads</span><span>No in-app purchases</span></div>
+      </div>
+      <div class="phone-col">
+        <div class="lightbar" aria-hidden="true"><div class="lights anim"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="phone"><img src="assets/screens/v1-grid.png" alt="Apex Drift home screen: the lime car on the grid, driver card for Nova Reyes, tyre compound picker and a steering-wheel style menu with the Race button" width="644" height="1400"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <span class="eyebrow">About the game</span>
+      <h2>Racing is a <span class="hl">chess match</span> at 300 km/h.</h2>
+      <p class="lead">Apex Drift looks like an arcade racer from above and plays like a strategy game. Every lap is a set of decisions: when to push the tyres, when to box, whose gearbox to sit on and when to strike.</p>
+      <div class="grid-3 about reveal" style="margin-top:32px">
+        <div class="carbon lime-edge"><div class="ico"><img src="assets/art/car_lime.png" alt=""></div><h3>Night sim racing</h3><p>Four floodlit circuits, a real racing line through every apex, tyre wear, pit lanes and yellow flags. Simple to steer, deep to master.</p></div>
+        <div class="carbon purple-edge"><div class="ico"><img src="assets/art/trophy_champion.png" alt=""></div><h3>An 8-round championship</h3><p>Score points round by round against the same seven drivers, or jump into a quick race and chase lap records on any circuit.</p></div>
+        <div class="carbon amber-edge"><div class="ico"><img src="assets/art/icon_lugnut.png" alt=""></div><h3>Earn every upgrade</h3><p>Racing earns lug nuts. Spend them on six garage upgrades and on signing new drivers with their own perks. Nothing is for sale.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:20px">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>Lights out and away you go.</h2>
+      <div class="grid-3 steps reveal" style="margin-top:30px">
+        <div class="carbon"><div class="num">STEP 01</div><h3>Hold the brake</h3><p>On the grid, hold BRAKE while five red lights come on one by one. Release the moment they go out. Jump the start and you carry a +3&nbsp;s penalty.</p><div class="lightbar" aria-hidden="true"><div class="lights"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div></div>
+        <div class="carbon"><div class="num">STEP 02</div><h3>Drag the wheel</h3><p>Drag the on-screen steering wheel to steer and hold BRAKE into corners. Follow the apex line, keep it tidy and watch your tyre wear.</p><div class="lightbar" aria-hidden="true"><div class="lights go"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <div class="carbon"><div class="num">STEP 03</div><h3>Race, box, repeat</h3><p>Fight through the field, time your pit stop, take the chequered flag and spend your lug nuts in the garage before the next round.</p><div class="flag-row" style="margin-top:14px"><img src="assets/art/flag_checkered.png" alt="" style="width:48px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mechanics">
+    <div class="wrap">
+      <span class="eyebrow">Signature mechanics</span>
+      <h2>Four systems. <span class="hl">One race.</span></h2>
+      <p class="lead">These are not power-ups. They are the systems that decide who stands on the podium, and they feed into each other every lap.</p>
+      <div class="grid-4 mech reveal" style="margin-top:32px">
+        <div class="carbon red-edge">
+          <div class="plate"><img src="assets/art/tut_tires.png" alt="Illustration: soft, medium and hard tyres with a wear gauge dropping toward the red zone"></div>
+          <span class="tag">01 / Tyres</span>
+          <h3>Tyre wear &amp; compounds</h3>
+          <p>Soft is fast and fragile, Hard lasts forever, Medium sits in between. Every lap wears the rubber, and below 25% the grip falls off a cliff.</p>
+          <div class="compounds"><img src="assets/art/tire_soft.png" alt="Soft tyre"><img src="assets/art/tire_medium.png" alt="Medium tyre"><img src="assets/art/tire_hard.png" alt="Hard tyre"></div>
+        </div>
+        <div class="carbon amber-edge">
+          <div class="plate"><img src="assets/art/tut_pit.png" alt="Illustration: a car stopped in the pit box with a wheel-gun timing ring around each wheel"></div>
+          <span class="tag">02 / Pit strategy</span>
+          <h3>Box, box, box</h3>
+          <p>Call BOX in the last sector, pick your next compound, then fire the wheel gun on all four wheels as each ring hits green. Rivals drive past while you are stationary.</p>
+        </div>
+        <div class="carbon lime-edge">
+          <div class="plate"><img src="assets/art/tut_tow.png" alt="Illustration: the lime car tucked behind a red rival with tow lines and a filling slipstream meter"></div>
+          <span class="tag">03 / Slipstream</span>
+          <h3>Tow &amp; overtake</h3>
+          <p>Tuck in behind a rival on the straights to fill the tow meter and arm a 3-second OVERTAKE boost. Follow too closely through corners and dirty air steals your grip.</p>
+        </div>
+        <div class="carbon purple-edge">
+          <div class="plate"><img src="assets/art/tut_rivals.png" alt="Illustration: a rival car with a pressure ring filling as the player sits in its mirrors"></div>
+          <span class="tag">04 / Rivals</span>
+          <h3>Pressure in the mirrors</h3>
+          <p>Every AI driver has a personality. Sit in their mirrors and a pressure ring fills until they lock up and run wide. Learn who cracks and who never does.</p>
+        </div>
+      </div>
+      <div class="extra reveal">
+        <div class="carbon"><img src="assets/art/tut_flags.png" alt="Illustration: a marshal post waving a yellow flag beside the track"><div><span class="tag" style="color:var(--amber)">Plus / Yellow flags</span><h3>No passing under yellow</h3><p>When a yellow flag waves, hold position. Overtake in the yellow zone and you collect a +3&nbsp;s penalty.</p></div></div>
+        <div class="carbon"><img src="assets/art/tut_apex.png" alt="Illustration: the racing line sweeping wide, clipping the apex and running out to the exit kerb"><div><span class="tag">Plus / Racing line</span><h3>Clip the apex</h3><p>Wide on entry, tight at the apex, wide on exit. The line on the track shows you the fast way round; the lap timer tells you if you found it.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rivals">
+    <div class="wrap">
+      <span class="eyebrow">The grid</span>
+      <h2>Seven rivals. <span class="hl">Seven temperaments.</span></h2>
+      <p class="lead">Aggressors dive late, Metronomes never miss a braking point, Gamblers try odd strategies, Defenders close every door, Tyre Savers come alive at the end and Rookies can be rattled. Know who is in front of you.</p>
+      <div class="rivals-layout">
+        <div class="rivals reveal">
+          <div class="carbon rival"><img src="assets/art/rival_vex.png" alt="Portrait of Vex Moreau in a red helmet"><span class="chip-name">Vex Moreau</span><span class="chip agg">Aggressor</span></div>
+          <div class="carbon rival"><img src="assets/art/rival_mara.png" alt="Portrait of Mara Lindqvist in her racing helmet"><span class="chip-name">Mara Lindqvist</span><span class="chip met">Metronome</span></div>
+          <div class="carbon rival"><img src="assets/art/rival_jett.png" alt="Portrait of Jett Okafor in his racing helmet"><span class="chip-name">Jett Okafor</span><span class="chip gam">Gambler</span></div>
+          <div class="carbon rival"><img src="assets/art/rival_rook.png" alt="Portrait of Rook Halvorsen in his racing helmet"><span class="chip-name">Rook Halvorsen</span><span class="chip agg">Aggressor</span></div>
+          <div class="carbon rival"><img src="assets/art/rival_lune.png" alt="Portrait of Lune Tanaka in her racing helmet"><span class="chip-name">Lune Tanaka</span><span class="chip tyr">Tyre Saver</span></div>
+          <div class="carbon rival"><img src="assets/art/rival_ozan.png" alt="Portrait of Ozan Demir in his racing helmet"><span class="chip-name">Ozan Demir</span><span class="chip def">Defender</span></div>
+          <div class="carbon rival"><img src="assets/art/rival_pip.png" alt="Portrait of Pip Calloway in a racing helmet"><span class="chip-name">Pip Calloway</span><span class="chip roo">Rookie</span></div>
+          <div class="carbon rival you"><img src="assets/art/driver_nova.png" alt="Portrait of Nova Reyes, the player's driver, in a lime helmet"><span class="chip-name">You</span><span class="chip roo" style="background:#232a3c;color:var(--lime)">Your seat</span><p>Start as Nova Reyes, then sign six more drivers with perks.</p></div>
+        </div>
+        <div class="tower reveal" role="table" aria-label="Example championship standings after round 4">
+          <div class="th" role="row"><b>Standings</b><span>ROUND 4 / 8</span></div>
+          <ol>
+            <li role="row"><span class="p">P1</span><span class="bar-c" style="background:var(--lime)"></span><span class="n">REYES</span><span class="g">58 PTS</span></li>
+            <li role="row"><span class="p">P2</span><span class="bar-c" style="background:#8fb8ff"></span><span class="n">LINDQVIST</span><span class="g">-4</span></li>
+            <li role="row"><span class="p">P3</span><span class="bar-c" style="background:var(--red)"></span><span class="n">MOREAU</span><span class="g">-9</span></li>
+            <li role="row"><span class="p">P4</span><span class="bar-c" style="background:#5fe0c0"></span><span class="n">TANAKA</span><span class="g purple">-15</span></li>
+            <li role="row"><span class="p">P5</span><span class="bar-c" style="background:var(--amber)"></span><span class="n">DEMIR</span><span class="g">-22</span></li>
+            <li role="row"><span class="p">P6</span><span class="bar-c" style="background:var(--purple)"></span><span class="n">OKAFOR</span><span class="g">-27</span></li>
+            <li role="row"><span class="p">P7</span><span class="bar-c" style="background:var(--red)"></span><span class="n">HALVORSEN</span><span class="g">-31</span></li>
+            <li role="row"><span class="p">P8</span><span class="bar-c" style="background:var(--lime);opacity:.5"></span><span class="n">CALLOWAY</span><span class="g">-40</span></li>
+          </ol>
+          <div class="foot-note">Illustrative standings. Points every round, title after eight.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="circuits" style="padding-top:20px">
+    <div class="wrap">
+      <span class="eyebrow">The calendar</span>
+      <h2>Four circuits after dark.</h2>
+      <p class="lead">Each venue has its own corners, straights and pit lane. Learn where the tow is strongest and where the tyres suffer most.</p>
+      <div class="grid-4 reveal" style="margin-top:30px">
+        <div class="carbon circuit"><div class="scene"><img src="assets/art/scene_harbour.png" alt="Harbour Lights: a lit city skyline and dark water at night beside the track"></div><div class="info"><span class="mono">Circuit 01</span><h3>Harbour Lights</h3><p>Waterfront straights and tight hairpins under the city glow.</p></div></div>
+        <div class="carbon circuit"><div class="scene"><img src="assets/art/scene_pinewood.png" alt="Pinewood Ring: dark pine forest under floodlights"></div><div class="info"><span class="mono">Circuit 02</span><h3>Pinewood Ring</h3><p>Flowing sweepers through the forest. Rhythm beats bravery.</p></div></div>
+        <div class="carbon circuit"><div class="scene"><img src="assets/art/scene_dunes.png" alt="Dune Moon Loop: moonlit desert dunes"></div><div class="info"><span class="mono">Circuit 03</span><h3>Dune Moon Loop</h3><p>Long desert blasts made for slipstreaming. Hot on the tyres.</p></div></div>
+        <div class="carbon circuit"><div class="scene"><img src="assets/art/scene_glacier.png" alt="Glacier Pass: icy mountains under a night sky"></div><div class="info"><span class="mono">Circuit 04</span><h3>Glacier Pass</h3><p>A twisting climb past the ice. Braking points decide everything.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <span class="eyebrow">See it in action</span>
+      <h2>Straight from the pit wall.</h2>
+      <p class="lead">Real captures from Apex Drift on iPhone.</p>
+      <div class="gallery reveal">
+        <figure><img src="assets/screens/v1-lights.png" alt="Race start: five red lights lit above the grid while the player holds the brake" loading="lazy" width="644" height="1400"><figcaption><b>Start</b>Hold the brake, wait for lights out</figcaption></figure>
+        <figure><img src="assets/screens/v1-race-tow.png" alt="Race HUD: the lime car in a rival's slipstream with the tow meter filling" loading="lazy" width="644" height="1400"><figcaption><b>Slipstream</b>Fill the tow, arm the overtake</figcaption></figure>
+        <figure><img src="assets/screens/v1-race-battle.png" alt="Race HUD: wheel-to-wheel battle with a rival's pressure ring building" loading="lazy" width="644" height="1400"><figcaption><b>Battle</b>Pressure them into a mistake</figcaption></figure>
+        <figure><img src="assets/screens/v1-race-pit.png" alt="Pit stop: wheel-gun rings on all four wheels while rivals pass in the pit lane" loading="lazy" width="644" height="1400"><figcaption><b>Pit stop</b>Fire the wheel gun on green</figcaption></figure>
+        <figure><img src="assets/screens/v1-podium.png" alt="Results screen with the podium, finishing positions and lug nuts earned" loading="lazy" width="644" height="1400"><figcaption><b>Podium</b>Points, lug nuts and records</figcaption></figure>
+        <figure><img src="assets/screens/v1-calendar.png" alt="Championship calendar listing the eight rounds across four circuits" loading="lazy" width="644" height="1400"><figcaption><b>Calendar</b>Eight rounds, four venues</figcaption></figure>
+        <figure><img src="assets/screens/v1-garage.png" alt="Garage screen with upgrade cards such as Power Unit, Aero Package and Carbon Brakes" loading="lazy" width="644" height="1400"><figcaption><b>Garage</b>Six upgrades to earn</figcaption></figure>
+        <figure><img src="assets/screens/v1-rivals.png" alt="Rivals screen with driver portraits and personality descriptions" loading="lazy" width="644" height="1400"><figcaption><b>Rivals</b>Know their personalities</figcaption></figure>
+        <figure><img src="assets/screens/v1-drivers.png" alt="Drivers screen for signing new drivers with perks" loading="lazy" width="644" height="1400"><figcaption><b>Drivers</b>Sign drivers with perks</figcaption></figure>
+        <figure><img src="assets/screens/v1-records.png" alt="Records screen with best lap times on each circuit" loading="lazy" width="644" height="1400"><figcaption><b>Records</b>Chase lap records</figcaption></figure>
+        <figure><img src="assets/screens/v1-briefing.png" alt="Driver briefing tutorial with illustrated mechanic cards" loading="lazy" width="644" height="1400"><figcaption><b>Briefing</b>An illustrated tutorial</figcaption></figure>
+        <figure><img src="assets/screens/v1-grid.png" alt="Home screen with the car on the grid and the steering-wheel menu" loading="lazy" width="644" height="1400"><figcaption><b>Grid</b>Your home in the paddock</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices" style="padding-top:20px">
+    <div class="wrap">
+      <span class="eyebrow">Platforms</span>
+      <h2>Made for iPhone.</h2>
+      <p class="lead">Apex Drift plays fully offline. There is no account, no login and no connection required, and your progress stays on your device.</p>
+      <div class="platforms">
+        <span>iPhone</span><span>iOS 15 or later</span><span>Plays offline</span><span class="no">No ads</span><span class="no">No accounts</span><span class="no">No in-app purchases</span><span class="no">No data collection</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap grid-2">
+      <div>
+        <span class="eyebrow">Pit wall support</span>
+        <h2>Support</h2>
+        <p class="lead" style="margin-bottom:18px">Found a bug, stuck on a circuit or have an idea for the next upgrade? Email us and we will get back to you as soon as we can.</p>
+        <a class="email" href="mailto:lindagarciag600@gmail.com">lindagarciag600@gmail.com</a>
+        <div class="flag-row" aria-hidden="true"><img src="assets/art/flag_yellow.png" alt=""><img src="assets/art/flag_checkered.png" alt=""><img src="assets/art/icon_pit.png" alt=""><img src="assets/art/icon_tow.png" alt=""></div>
+      </div>
+      <div class="faq carbon lime-edge">
+        <h3 style="margin-bottom:6px">Frequently asked questions</h3>
+        <details open><summary>Do I need an internet connection?</summary><p>No. Apex Drift plays fully offline. Your championship, garage and records are stored on your device.</p></details>
+        <details><summary>Can I buy lug nuts?</summary><p>No. There are no in-app purchases and no ads. Lug nuts are earned only by racing.</p></details>
+        <details><summary>Why did I get a +3 second penalty?</summary><p>Either you released the brake before the lights went out (a jump start) or you overtook under a yellow flag. Both cost three seconds.</p></details>
+        <details><summary>My car suddenly feels slow and slides. Why?</summary><p>Your tyres have probably dropped below 25% and hit the grip cliff. Call BOX in the last sector and fit a fresh set.</p></details>
+        <details><summary>How do I make a rival crack?</summary><p>Stay close behind them through the corners. Their pressure ring fills while you sit in their mirrors; when it is full they lock up and run wide. Some personalities hold out longer than others.</p></details>
+        <details><summary>I changed phones. Where is my progress?</summary><p>Progress is stored locally on the device. Restore your new iPhone from an iCloud or computer backup to bring it along.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="legal">
+    <div class="wrap">
+      <div class="carbon">
+        <span class="eyebrow">Legal</span>
+        <h2>Privacy Policy</h2>
+        <p class="updated">Last updated: 2 December 2026</p>
+        <h3>Overview</h3>
+        <p>Apex Drift ("the App", "we", "us") is a racing game for iPhone. This policy explains what information the App handles. In short: we do not collect any personal data. The App works entirely on your device.</p>
+        <h3>Information we collect</h3>
+        <p>None. The App does not require an account and does not ask for your name, email address, location, contacts, photos or any other personal information. It contains no advertising, no analytics or tracking SDKs, and makes no network requests of its own.</p>
+        <h3>Data stored on your device</h3>
+        <p>Your game progress (championship standings, lug nuts, garage upgrades, signed drivers, lap records and race history) and your settings are stored locally on your device. This data never leaves your device unless it is included in a device backup that you control.</p>
+        <h3>Apple services</h3>
+        <p>If you download the App from the App Store, Apple may collect information such as crash reports according to your device settings and Apple's own privacy policy. We only receive aggregated, anonymous reports that Apple makes available to developers, if you have chosen to share them.</p>
+        <h3>Your choices</h3>
+        <p>You can delete all game data at any time by resetting progress in the App's settings or by deleting the App.</p>
+        <h3>Children's privacy</h3>
+        <p>The App does not knowingly collect any information from anyone, including children.</p>
+        <h3>Changes</h3>
+        <p>If this policy changes, the updated version will be published on this page with a new "Last updated" date.</p>
+        <h3>Contact</h3>
+        <p>Questions about privacy: <a href="mailto:lindagarciag600@gmail.com">lindagarciag600@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="terms" class="legal" style="padding-top:0">
+    <div class="wrap">
+      <div class="carbon">
+        <span class="eyebrow">Legal</span>
+        <h2>Terms of Use</h2>
+        <p class="updated">Last updated: 2 December 2026</p>
+        <h3>Acceptance</h3>
+        <p>By downloading or playing Apex Drift ("the App"), you agree to these Terms of Use. If you do not agree, please do not use the App.</p>
+        <h3>Licence</h3>
+        <p>We grant you a personal, non-transferable, non-exclusive, revocable licence to install and play the App on Apple devices that you own or control, as permitted by the Apple Media Services Terms and Conditions. You may not copy, modify, reverse engineer, distribute or create derivative works from the App or its artwork, except where the law expressly allows it.</p>
+        <h3>Virtual items</h3>
+        <p>Lug nuts, upgrades, drivers, points and records are virtual items earned solely by playing. They have no monetary value, cannot be purchased, sold, transferred or exchanged for real money, and may be reset at any time.</p>
+        <h3>Fictional content</h3>
+        <p>All drivers, circuits and cars in the App are fictional. Any resemblance to real persons, venues or organisations is coincidental.</p>
+        <h3>Acceptable use</h3>
+        <p>Do not use the App in any way that breaks applicable law, interferes with its operation or attempts to extract its source code or assets.</p>
+        <h3>Disclaimer &amp; limitation of liability</h3>
+        <p>The App is provided "as is" without warranties of any kind. To the fullest extent permitted by law, we are not liable for any indirect, incidental or consequential damages arising from your use of, or inability to use, the App.</p>
+        <h3>Changes</h3>
+        <p>We may update the App and these Terms from time to time. Continued use of the App after an update means you accept the revised Terms.</p>
+        <h3>Contact</h3>
+        <p>Questions about these Terms: <a href="mailto:lindagarciag600@gmail.com">lindagarciag600@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="wm" src="assets/art/logo_wordmark.png" alt="Apex Drift">
+        <p style="margin-top:12px;max-width:36ch">Top-down night racing for iPhone. Hit the apex, own the night.</p>
+      </div>
+      <div><h4>Game</h4><ul><li><a href="#mechanics">Mechanics</a></li><li><a href="#rivals">Rivals</a></li><li><a href="#circuits">Circuits</a></li><li><a href="#screens">Screenshots</a></li></ul></div>
+      <div><h4>Store</h4><ul><li><span>App Store (coming soon)</span></li><li><a href="#devices">Platforms</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms of Use</a></li><li><a href="#support">Support</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Apex Drift. All rights reserved.</span><img src="assets/art/flag_checkered.png" alt=""></div>
+  </div>
+</footer>
+
+<script>
+  // Fade cards in as they scroll into view.
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
