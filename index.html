@@ -42,7 +42,7 @@
     color: var(--white);
     font: 400 17px/1.6 Barlow, system-ui, sans-serif;
   }
-  img { max-width: 100%; display: block; }
+  img { max-width: 100%; height: auto; display: block; }
   a { color: var(--lime); }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
   .hero-grid > *, .grid-3 > *, .grid-2 > *, .grid-4 > *, .gallery > *, .rivals > * { min-width: 0; }
@@ -136,7 +136,7 @@
   .facts span::before { content: "▸ "; color: var(--lime); }
   .phone-col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
   .phone { width: min(310px, 80vw); padding: 10px; border-radius: 46px; background: #07090f; box-shadow: 0 0 0 2px #2b3246, 0 30px 80px rgba(0, 0, 0, .7), 0 0 90px rgba(200, 255, 46, .16); }
-  .phone img { border-radius: 36px; width: 100%; }
+  .phone img { border-radius: 36px; width: 100%; height: auto; aspect-ratio: 644 / 1400; object-fit: cover; }
   @media (max-width: 880px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
 
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -219,7 +219,7 @@
   /* Gallery */
   .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 30px; }
   .gallery figure { text-align: center; }
-  .gallery img { border-radius: 22px; box-shadow: 0 0 0 2px #2b3246, 0 18px 40px rgba(0, 0, 0, .6); width: 100%; }
+  .gallery img { height: auto; aspect-ratio: 644 / 1400; object-fit: cover; border-radius: 22px; box-shadow: 0 0 0 2px #2b3246, 0 18px 40px rgba(0, 0, 0, .6); width: 100%; }
   .gallery figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; font-weight: 600; }
   .gallery figcaption b { display: block; font: 700 11px/1.4 "JetBrains Mono", monospace; color: var(--lime); letter-spacing: .14em; text-transform: uppercase; }
   @media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
@@ -298,7 +298,7 @@
       </div>
       <div class="phone-col">
         <div class="lightbar" aria-hidden="true"><div class="lights anim"><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="phone"><img src="assets/screens/v1-grid.png" alt="Apex Drift home screen: the lime car on the grid, driver card for Nova Reyes, tyre compound picker and a steering-wheel style menu with the Race button" width="644" height="1400"></div>
+        <div class="phone"><img src="assets/screens/v2-grid.png" alt="Apex Drift home screen: the lime car on the grid, driver card for Nova Reyes, tyre compound picker and a steering-wheel style menu with the Race button" width="644" height="1400"></div>
       </div>
     </div>
   </section>
@@ -421,18 +421,18 @@
       <h2>Straight from the pit wall.</h2>
       <p class="lead">Real captures from Apex Drift on iPhone.</p>
       <div class="gallery reveal">
-        <figure><img src="assets/screens/v1-lights.png" alt="Race start: five red lights lit above the grid while the player holds the brake" loading="lazy" width="644" height="1400"><figcaption><b>Start</b>Hold the brake, wait for lights out</figcaption></figure>
-        <figure><img src="assets/screens/v1-race-tow.png" alt="Race HUD: the lime car in a rival's slipstream with the tow meter filling" loading="lazy" width="644" height="1400"><figcaption><b>Slipstream</b>Fill the tow, arm the overtake</figcaption></figure>
-        <figure><img src="assets/screens/v1-race-battle.png" alt="Race HUD: wheel-to-wheel battle with a rival's pressure ring building" loading="lazy" width="644" height="1400"><figcaption><b>Battle</b>Pressure them into a mistake</figcaption></figure>
-        <figure><img src="assets/screens/v1-race-pit.png" alt="Pit stop: wheel-gun rings on all four wheels while rivals pass in the pit lane" loading="lazy" width="644" height="1400"><figcaption><b>Pit stop</b>Fire the wheel gun on green</figcaption></figure>
-        <figure><img src="assets/screens/v1-podium.png" alt="Results screen with the podium, finishing positions and lug nuts earned" loading="lazy" width="644" height="1400"><figcaption><b>Podium</b>Points, lug nuts and records</figcaption></figure>
-        <figure><img src="assets/screens/v1-calendar.png" alt="Championship calendar listing the eight rounds across four circuits" loading="lazy" width="644" height="1400"><figcaption><b>Calendar</b>Eight rounds, four venues</figcaption></figure>
-        <figure><img src="assets/screens/v1-garage.png" alt="Garage screen with upgrade cards such as Power Unit, Aero Package and Carbon Brakes" loading="lazy" width="644" height="1400"><figcaption><b>Garage</b>Six upgrades to earn</figcaption></figure>
-        <figure><img src="assets/screens/v1-rivals.png" alt="Rivals screen with driver portraits and personality descriptions" loading="lazy" width="644" height="1400"><figcaption><b>Rivals</b>Know their personalities</figcaption></figure>
-        <figure><img src="assets/screens/v1-drivers.png" alt="Drivers screen for signing new drivers with perks" loading="lazy" width="644" height="1400"><figcaption><b>Drivers</b>Sign drivers with perks</figcaption></figure>
-        <figure><img src="assets/screens/v1-records.png" alt="Records screen with best lap times on each circuit" loading="lazy" width="644" height="1400"><figcaption><b>Records</b>Chase lap records</figcaption></figure>
+        <figure><img src="assets/screens/v2-lights.png" alt="Race start: five red lights lit above the grid while the player holds the brake" loading="lazy" width="644" height="1400"><figcaption><b>Start</b>Hold the brake, wait for lights out</figcaption></figure>
+        <figure><img src="assets/screens/v2-race-tow.png" alt="Race HUD: the lime car in a rival's slipstream with the tow meter filling" loading="lazy" width="644" height="1400"><figcaption><b>Slipstream</b>Fill the tow, arm the overtake</figcaption></figure>
+        <figure><img src="assets/screens/v2-race-battle.png" alt="Race HUD: wheel-to-wheel battle with a rival's pressure ring building" loading="lazy" width="644" height="1400"><figcaption><b>Battle</b>Pressure them into a mistake</figcaption></figure>
+        <figure><img src="assets/screens/v2-race-pit.png" alt="Pit stop: wheel-gun rings on all four wheels while rivals pass in the pit lane" loading="lazy" width="644" height="1400"><figcaption><b>Pit stop</b>Fire the wheel gun on green</figcaption></figure>
+        <figure><img src="assets/screens/v2-podium.png" alt="Results screen with the podium, finishing positions and lug nuts earned" loading="lazy" width="644" height="1400"><figcaption><b>Podium</b>Points, lug nuts and records</figcaption></figure>
+        <figure><img src="assets/screens/v2-calendar.png" alt="Championship calendar listing the eight rounds across four circuits" loading="lazy" width="644" height="1400"><figcaption><b>Calendar</b>Eight rounds, four venues</figcaption></figure>
+        <figure><img src="assets/screens/v2-garage.png" alt="Garage screen with upgrade cards such as Power Unit, Aero Package and Carbon Brakes" loading="lazy" width="644" height="1400"><figcaption><b>Garage</b>Six upgrades to earn</figcaption></figure>
+        <figure><img src="assets/screens/v2-rivals.png" alt="Rivals screen with driver portraits and personality descriptions" loading="lazy" width="644" height="1400"><figcaption><b>Rivals</b>Know their personalities</figcaption></figure>
+        <figure><img src="assets/screens/v2-drivers.png" alt="Drivers screen for signing new drivers with perks" loading="lazy" width="644" height="1400"><figcaption><b>Drivers</b>Sign drivers with perks</figcaption></figure>
+        <figure><img src="assets/screens/v2-records.png" alt="Records screen with best lap times on each circuit" loading="lazy" width="644" height="1400"><figcaption><b>Records</b>Chase lap records</figcaption></figure>
         <figure><img src="assets/screens/v1-briefing.png" alt="Driver briefing tutorial with illustrated mechanic cards" loading="lazy" width="644" height="1400"><figcaption><b>Briefing</b>An illustrated tutorial</figcaption></figure>
-        <figure><img src="assets/screens/v1-grid.png" alt="Home screen with the car on the grid and the steering-wheel menu" loading="lazy" width="644" height="1400"><figcaption><b>Grid</b>Your home in the paddock</figcaption></figure>
+        <figure><img src="assets/screens/v2-grid.png" alt="Home screen with the car on the grid and the steering-wheel menu" loading="lazy" width="644" height="1400"><figcaption><b>Grid</b>Your home in the paddock</figcaption></figure>
       </div>
     </div>
   </section>
